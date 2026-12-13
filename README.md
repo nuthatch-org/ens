@@ -24,9 +24,9 @@ Indexed blocks **25,791,620 to 25,811,556** and sealed **4,635 events**. Every t
 
 ## Run it
 
-Measured with the `nuthatch` v5.25.4 release binary, from an empty directory, on an Alchemy mainnet endpoint:
-clone in under 1 s, backfill of the last 50,000 blocks in 4 s (14,495 events), caught up to the tip
-4 s after the command started (timestamps trimmed from the log lines below).
+Measured with the `nuthatch` v5.25.5 release binary, from an empty directory, on an Alchemy mainnet endpoint:
+clone in under 1 s, backfill of the last 50,000 blocks in 7 s (54,493 events), caught up to the tip
+8 s after the command started (timestamps trimmed from the log lines below).
 
 ```console
 $ nuthatch init --from https://github.com/nuthatch-org/ens
@@ -34,9 +34,9 @@ $ nuthatch init --from https://github.com/nuthatch-org/ens
 $ cd ens
 $ nuthatch dev --dir . --backfill 50000 --seal-direct --rpc "$NUTHATCH_RPC"
 INFO indexing nest 'ens' on mainnet: 1 contract(s), 5 table(s), 0 anonymous skipped, finality Depth(64), window 20
-INFO seal-direct backfill: 26541767..=26591703 (tip 26591767, 1-way)…
-INFO ✓ sealing history done - 14495 events over blocks 26541767..=26591703 in 4s, 4077 ev/s
-INFO ✓ caught up to tip at block 26591767 - 0 events in 0s, 0 ev/s; now following
+INFO seal-direct backfill: 26556069..=26606005 (tip 26606069, 1-way)…
+INFO ✓ sealing history done - 54493 events over blocks 26556069..=26606005 in 7s, 8318 ev/s
+INFO ✓ caught up to tip at block 26606070 - 6 events in 0s, 21 ev/s; now following
 ```
 
 In a second terminal:
@@ -45,16 +45,16 @@ In a second terminal:
 $ nuthatch sql --dir . 'SELECT count(*) AS new_owner_events FROM "c0__new_owner"'
  new_owner_events
 ------------------
- 6925
+ 27740
 $ nuthatch sql --dir . 'SELECT resolver, count(*) AS n FROM "c0__new_resolver" GROUP BY resolver ORDER BY n DESC LIMIT 3'
  resolver                                   | n
 --------------------------------------------+------
- 0x0000000000000000000000000000000000000000 | 5002
+ 0x0000000000000000000000000000000000000000 | 23478
  0xa4a2d86b30896fe5c4f2a7f2ee0bde3dbff26924 | 1266
- 0xf29100983e058b709f3d539b0c765937b804ac15 | 158
+ 0xf29100983e058b709f3d539b0c765937b804ac15 | 83
 ```
 
-(Counts are from a run on 2026-12-09 and move with the chain. The zero address is a resolver being cleared.)
+(Counts are from a run on 2026-12-11 and move with the chain. The zero address is a resolver being cleared.)
 
 **Bring your own RPC.** `$NUTHATCH_RPC` is any Ethereum mainnet endpoint, for example a free Alchemy,
 Infura or dRPC key; check it first with `nuthatch doctor --rpc "$NUTHATCH_RPC"`. The keyless endpoint in
